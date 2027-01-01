@@ -16,6 +16,7 @@ body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-to
 #stage{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:#0a0e22}
 #stage>*{position:absolute}
 #gl{left:0;top:84px;width:390px;height:330px}
+#vig{left:0;top:84px;width:390px;height:330px;background:radial-gradient(75% 80% at 50% 55%,transparent 55%,rgba(5,6,25,.5) 100%),linear-gradient(115deg,transparent 30%,rgba(210,225,255,.05) 31% 38%,transparent 39% 43%,rgba(210,225,255,.035) 44% 46%,transparent 47%)}
 #car{inset:0}#hud,#scr{position:absolute}#car>svg{position:absolute;left:-12px;top:-12px;width:414px;height:868px}
 #cast{position:absolute;left:0;top:200px;width:390px;height:330px}
 #fx{left:0;top:0;width:390px;height:844px;pointer-events:none}
@@ -36,6 +37,8 @@ body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-to
 #page img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ffffff90}
 #page .row .n{font-size:20px}
 #page ol{margin:2px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.35}#page li{display:flex;justify-content:space-between;gap:6px}#page li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr{position:relative;display:flex;align-items:center;gap:7px;height:27px;margin-top:4px;border-radius:8px;background:#ffffff1c;overflow:hidden;font-size:14px;font-weight:600;padding:0 8px 0 4px;text-align:left}.vr i{position:absolute;left:0;top:0;bottom:0;background:#6c5cf0;transition:width .4s}.vr>*:not(i){position:relative}.vr b{width:19px;height:19px;border-radius:6px;background:var(--gold);color:#2b1c00;text-align:center;line-height:19px;flex:none}.vr span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vr em{font-style:normal}
+#page.join{background:linear-gradient(160deg,#3b3f8f,#1d2255)}
 #foot{position:absolute;left:0;right:0;bottom:0;height:27px;background:#0a0a20cc;display:flex;justify-content:space-around;align-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
 #foot span{display:flex;align-items:center;gap:4px}#foot svg{width:13px;height:13px}
 #dot{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#777}
@@ -55,7 +58,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 @media (prefers-reduced-motion:reduce){#page.in,.bub{animation:none;transition:none}}
 </style></head><body>
 <div id="stage">
-<canvas id="gl"></canvas>
+<canvas id="gl"></canvas><div id="vig"></div>
 <div id="car"><svg viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1028"/><stop offset="1" stop-color="#232a52"/></linearGradient>
@@ -124,7 +127,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <div id="liveBox"><label for="user">Dein TikTok-Name</label><input type="text" id="user" placeholder="ohne @" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
 <label for="key">API-Schlüssel von <a href="https://www.eulerstream.com" target="_blank" rel="noopener">eulerstream.com</a></label><input type="password" id="key" autocomplete="off">
 <label for="bad">Gesperrte Wörter in Namen (mit Komma)</label><input type="text" id="bad" autocapitalize="off"></div>
-<div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="tts">Namen vorlesen</label></div>
+<div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="tts">Namen vorlesen</label><label><input type="checkbox" id="eco">Strom sparen</label></div>
 <button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt ohne TikTok</button>
 <p id="st" role="status"></p>
 <div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
