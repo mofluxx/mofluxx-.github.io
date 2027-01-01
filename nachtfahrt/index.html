@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nachtfahrt"><meta name="theme-color" content="#0b1026">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Barlow:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff6e6;--gold:#ffc861;--rose:#ff6f91;--mint:#7fe7c4}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -17,6 +17,15 @@ body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-to
 #stage>*{position:absolute}
 #gl{left:0;top:84px;width:390px;height:330px}
 #stage svg.front{display:none}#stage.fv svg.front{display:block}#stage.fv #car>svg:not(.front){display:none}#stage.fv #b1{left:36px;top:178px;border-bottom-left-radius:15px;transform-origin:50% 100%}#stage.fv #b2{right:30px;top:178px;border-bottom-right-radius:15px;transform-origin:50% 100%}#stage.fv #b3{bottom:554px;right:116px!important;border-bottom-right-radius:15px}#stage.fv #b4{top:206px;right:116px;border-bottom-right-radius:15px}#cut{inset:0;background:#04050f;opacity:0;pointer-events:none}#foto{left:30px;top:150px;width:330px;height:250px;border:9px solid #fff;border-bottom-width:30px;box-shadow:0 8px 30px #000a;opacity:0;pointer-events:none;color:#222;font-weight:600;font-size:15px;transform:rotate(-2deg)}#foto.on{opacity:1}#foto span{position:absolute;bottom:-26px;left:4px}
+.real{display:none}#stage.rv .real{display:block}#stage.rv{background:#060505}#stage.rv #car>svg,#stage.rv #cast,#stage.rv #vig,#stage.rv #sweep,#stage.rv #foto{display:none!important}
+#stage.rv #gl{top:130px;height:200px}#cock,#licht{position:absolute;left:-38.5px;top:44px;width:467px;height:622.7px;max-width:none;pointer-events:none}#licht{opacity:0;will-change:opacity}#car{will-change:transform}
+#clu{position:absolute;left:66px;top:364px;width:27px;text-align:center;font:600 11px/17px "Barlow",system-ui,sans-serif;color:#eaf3ff;text-shadow:0 0 5px #7fb4ff;font-variant-numeric:tabular-nums}
+#stage.rv,#stage.rv #scr,#stage.rv .bub{font-family:"Barlow",system-ui,sans-serif}
+#stage.rv #hud{left:246px;top:291px;width:auto;height:24px;background:none;font-size:19px;gap:7px;color:#dffaff;text-shadow:0 0 7px #4fd2ff;opacity:.9}#stage.rv #hud i{width:19px;height:19px;font-size:9.5px;line-height:14px;text-shadow:none;opacity:.9}#stage.rv #hud small{font-size:10px}#stage.rv #clk{display:none}
+#stage.rv #scr{left:132.500px;top:334.500px;width:176px;height:135px;transform:scale(.848);transform-origin:0 0;border-radius:9px;background:linear-gradient(165deg,#141a26,#0a0d14 70%);box-shadow:0 0 0 2.500px #060607,0 0 0 3.300px #2b2b2e,0 3px 14px #000}
+#stage.rv #scr::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#ffffff12,transparent 32%);pointer-events:none}
+#stage.rv #page.gift{background:linear-gradient(165deg,#5d1f46,#200e22)}#stage.rv #page.follow{background:linear-gradient(165deg,#0f4b56,#0b1b2a)}#stage.rv #page.like{background:linear-gradient(165deg,#6a1f33,#220d18)}#stage.rv #page.chat,#stage.rv #page.share,#stage.rv #page.join,#stage.rv #page.back{background:linear-gradient(165deg,#1b3a63,#0c1526)}#stage.rv #foot{background:#05070bd0}
+#stage.rv .bub{font-size:12.500px;padding:4px 9px;background:#0b0d12c4;color:#fff;border:1px solid #ffffff2e;border-radius:12px;font-weight:600;box-shadow:0 2px 12px #000a}#stage.rv #b1{left:58px;top:206px;border-color:#f2b23c90}#stage.rv #b2{right:34px;top:206px;border-color:#ff7fa890}#stage.rv #b3{bottom:519px;right:152px!important;border-color:#6cc4ff90}#stage.rv #b4{left:118px;right:auto;top:92px;border-color:#9fe05a90}
 #vig{left:0;top:84px;width:390px;height:330px;background:radial-gradient(75% 80% at 50% 55%,transparent 55%,rgba(5,6,25,.5) 100%),linear-gradient(115deg,transparent 30%,rgba(210,225,255,.05) 31% 38%,transparent 39% 43%,rgba(210,225,255,.035) 44% 46%,transparent 47%)}
 #car{inset:0}#hud,#scr{position:absolute}#car>svg{position:absolute;left:-12px;top:-12px;width:414px;height:868px}
 #cast{position:absolute;left:0;top:200px;width:390px;height:330px}
@@ -130,6 +139,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <circle cx="76" cy="530" r="9" fill="#7fe7c4"/><path d="M72 530l3 3 6-6" stroke="#0c3a33" stroke-width="2" fill="none"/>
 </g>
 </svg>
+<img class="real" id="cock" src="bild/cockpit.webp" alt=""><img class="real" id="licht" src="bild/licht.webp" alt=""><span class="real" id="clu">0</span>
 <div id="hud"><i id="lim">80</i><span><span id="kmh">0</span><small>km/h</small></span><span id="clk"></span></div>
 <div id="scr"><div id="page"></div><div id="foot"><span><svg viewBox="0 0 24 24" fill="#ff6f91"><path d="M12 21C-4 11 4 2 9 4c2 1 3 3 3 3s1-2 3-3c5-2 13 7-3 17z"/></svg><b id="fL">0</b></span><span><svg viewBox="0 0 24 24" fill="#7fe7c4"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-12 20-12 20 0z"/></svg><b id="fF">0</b></span><span><svg viewBox="0 0 24 24" fill="#ffc861"><path d="M2 8h20v5H2zM4 14h16v8H4zM12 8C4 8 5 1 9 3c2 1 3 5 3 5s1-4 3-5c4-2 5 5-3 5z"/></svg><b id="fG">0</b></span></div><div id="dot"></div></div>
 </div>
@@ -145,14 +155,14 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <label for="goal">Like-Ziel im Stream</label><input type="text" inputmode="numeric" id="goal" value="1000" autocomplete="off">
 <label for="bad">Weitere gesperrte Wörter (mit Komma)</label><input type="text" id="bad" autocapitalize="off"></div>
 <div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="voc" checked>Stimmen</label><label><input type="checkbox" id="kam" checked>Kamerawechsel</label><label><input type="checkbox" id="tts">Namen vorlesen</label><label><input type="checkbox" id="eco">Strom sparen</label></div>
-<button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt ohne TikTok</button>
+<button type="button" class="s" id="stil">Grafik</button><button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt ohne TikTok</button>
 <p id="st" role="status"></p>
 <div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
 <p style="margin:12px 0 0;font-size:14px">Während der Fahrt: lange auf den Bildschirm drücken öffnet dieses Menü.</p>
 </form></div>
 <script>addEventListener('error',e=>{if(e.message)document.getElementById('st').textContent='Start fehlgeschlagen: '+e.message})</script>
 <script src="three.min.js"></script>
-<script src="texte.js?v=5"></script>
-<script src="stimmen.js?v=5"></script>
-<script src="game.js?v=5"></script>
+<script src="texte.js?v=6"></script>
+<script src="stimmen.js?v=6"></script>
+<script src="game.js?v=6"></script>
 </body></html>
