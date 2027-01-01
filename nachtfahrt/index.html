@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Nachtfahrt Live</title>
+<meta name="claude:search" content="Nachtfahrt Live ist ein interaktives TikTok-LIVE-Spiel im Hochformat fürs iPhone: Zwei Knetfiguren und ein beleidigtes Navi fahren im Auto eine endlose 3D-Strecke. Der Bordbildschirm zeigt neue Follower, Likes und Geschenke, Follower bekommen ein Ortsschild, Geschenke ein Feuerwerk. Roadtrip, Livestream-Overlay, Autofahrt, Testmodus.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nachtfahrt"><meta name="theme-color" content="#0b1026">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6e6;--gold:#ffc861;--rose:#ff6f91;--mint:#7fe7c4}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#070a1a;color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:#0a0e22}
+#stage>*{position:absolute}
+#gl{left:0;top:84px;width:390px;height:330px}
+#car{inset:0}#hud,#scr{position:absolute}#car>svg{position:absolute;left:-12px;top:-12px;width:414px;height:868px}
+#cast{position:absolute;left:0;top:200px;width:390px;height:330px}
+#fx{left:0;top:0;width:390px;height:844px;pointer-events:none}
+#sweep{inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent 12%,rgba(255,196,120,.5) 48%,transparent 88%);mix-blend-mode:screen}
+#hud{left:118px;top:390px;width:154px;height:19px;border-radius:7px;background:#05070f;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+#hud i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#fff;border:2.5px solid #e2303c;color:#111;font-size:7.5px;line-height:11px;text-align:center}
+#hud small{font-size:8.5px;opacity:.65;margin-left:2px}
+#scr{left:107px;top:415px;width:176px;height:122px;border-radius:11px;overflow:hidden;background:linear-gradient(160deg,#2b2159,#151536 70%);box-shadow:0 0 0 3px #05060d,0 0 0 4px #39406b,0 0 26px rgba(130,110,255,.4)}
+#page{position:absolute;inset:0 0 27px;padding:7px 9px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:background .3s}
+#page.in{animation:in .35s cubic-bezier(.2,1.5,.4,1)}@keyframes in{from{transform:scale(.8);opacity:0}}
+#page .k{font-size:12px;font-weight:600;color:var(--gold);line-height:1.15}
+#page .n{font-size:23px;font-weight:700;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page .t{font-size:12.5px;line-height:1.2;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page .b{height:4px;border-radius:4px;background:#ffffff26;margin:6px 8px 0;overflow:hidden}#page .b b{display:block;height:100%;background:var(--gold);border-radius:4px;transform-origin:0 50%}
+#page.ev .b b{animation:run linear forwards}@keyframes run{to{transform:scaleX(0)}}
+#page.gift{background:linear-gradient(160deg,#8a2f6b,#4a1f63)}#page.follow{background:linear-gradient(160deg,#1c6f72,#1d3f6b)}#page.like{background:linear-gradient(160deg,#a8325a,#4f1f56)}#page.chat,#page.share{background:linear-gradient(160deg,#31508f,#25275f)}
+#page .row{display:flex;align-items:center;gap:8px;text-align:left}#page .row>div{flex:1}
+#page img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ffffff90}
+#page .row .n{font-size:20px}
+#page ol{margin:2px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.35}#page li{display:flex;justify-content:space-between;gap:6px}#page li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#foot{position:absolute;left:0;right:0;bottom:0;height:27px;background:#0a0a20cc;display:flex;justify-content:space-around;align-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+#foot span{display:flex;align-items:center;gap:4px}#foot svg{width:13px;height:13px}
+#dot{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#777}
+.bub{transform-origin:20% 100%;left:150px;top:300px;background:#fff8ea;color:#2a2140;font-weight:600;font-size:14px;padding:5px 11px;border-radius:15px;opacity:0;transform:scale(.6);transition:.25s cubic-bezier(.2,1.5,.4,1);white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.bub.on{opacity:1;transform:none}#b1{left:88px;top:206px;border-bottom-left-radius:3px}#b3{left:auto;right:146px;top:288px;background:#bfe4ff;font-size:13px;border-bottom-right-radius:3px;transform-origin:90% 100%}#b2{left:auto;right:84px;top:206px;border-bottom-right-radius:3px;transform-origin:80% 100%}
+#panel{position:fixed;inset:0;background:#090c20e0;display:flex;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);z-index:9;-webkit-user-select:auto;user-select:auto}
+#panel[hidden]{display:none}#panel form{margin:auto;width:100%;max-width:400px;background:#1b1a44;border-radius:22px;padding:20px 18px}
+h1{font-size:34px;line-height:1.05;margin:0 0 4px}#panel p{margin:0 0 12px;font-size:15px;color:#d5d0f2}
+label{display:block;font-size:14px;margin:10px 0 4px;color:#d5d0f2}
+input[type=text],input[type=password]{width:100%;height:46px;border-radius:12px;border:2px solid #4a4790;background:#0f1030;color:#fff;font:500 16px Fredoka,sans-serif;padding:0 12px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ch{display:flex;gap:16px;flex-wrap:wrap}.ch label{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 0}.ch input{width:22px;height:22px;accent-color:var(--gold)}
+button{height:50px;border:0;border-radius:14px;font:600 17px Fredoka,sans-serif;background:var(--gold);color:#2b1c00;width:100%;margin-top:10px;cursor:pointer}
+button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g button{font-size:15px;height:46px;margin:0}
+#st{min-height:22px;font-size:14px;color:var(--mint);margin:10px 0 0!important}a{color:var(--gold)}
+#stage .charm,#stage .wheel,#stage .wip{transform-box:view-box}
+@media (prefers-reduced-motion:reduce){#page.in,.bub{animation:none;transition:none}}
+</style></head><body>
+<div id="stage">
+<canvas id="gl"></canvas>
+<div id="car"><svg viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1028"/><stop offset="1" stop-color="#232a52"/></linearGradient>
+<linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4378"/><stop offset=".08" stop-color="#232a52"/><stop offset=".5" stop-color="#141936"/><stop offset="1" stop-color="#070918"/></linearGradient>
+<linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3260"/><stop offset=".25" stop-color="#2a2449"/><stop offset="1" stop-color="#0e0c20"/></linearGradient>
+<linearGradient id="mir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f74"/><stop offset="1" stop-color="#191c3d"/></linearGradient>
+<filter id="gl2" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+<pattern id="quilt" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#00000045" stroke-width="2"/><path d="M1.6 1.6H22" stroke="#ffffff10"/></pattern>
+</defs>
+<g class="wip" id="w1" style="transform-origin:150px 398px"><path d="M150 398L36 372" stroke="#05060d" stroke-width="4" stroke-linecap="round"/></g>
+<g class="wip" id="w2" style="transform-origin:300px 398px"><path d="M300 398L186 372" stroke="#05060d" stroke-width="4" stroke-linecap="round"/></g>
+<!-- Karosserie -->
+<path fill="url(#roof)" fill-rule="evenodd" d="M-12-12H402V420H-12ZM44 126Q195 100 346 126Q358 130 364 142L396 330L402 412H-12V330L26 142Q32 130 44 126Z"/>
+<path d="M44 126Q195 100 346 126Q358 130 364 142L402 350M44 126Q32 130 26 142L-12 350" fill="none" stroke="#05070f" stroke-width="5"/>
+<path d="M14 150L-12 292M376 150L402 292" stroke="#8fa0ff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 150L-12 292M376 150L402 292" stroke="#8fa0ff" stroke-width="6" filter="url(#gl2)" opacity=".7"/>
+<path d="M0 52Q195 22 390 52" stroke="#11163a" stroke-width="3" fill="none"/>
+<rect x="132" y="64" width="126" height="40" rx="14" fill="#161b3d" stroke="#3d4680"/><circle cx="158" cy="84" r="10" fill="#ffe9ba"/><circle cx="232" cy="84" r="10" fill="#ffe9ba"/><circle cx="158" cy="84" r="17" fill="#ffe3a0" opacity=".22"/><circle cx="232" cy="84" r="17" fill="#ffe3a0" opacity=".22"/><rect x="182" y="78" width="26" height="12" rx="6" fill="#0a0d22"/>
+<path d="M60 122q40-14 84-16l4 12q-44 3-82 14zM330 122q-40-14-84-16l-4 12q44 3 82 14z" fill="#2c3462" stroke="#454f8c"/>
+<!-- Spiegel -->
+<path d="M195 108V128" stroke="#0a0d22" stroke-width="7"/><rect x="141" y="124" width="108" height="36" rx="13" fill="#05070f" stroke="#454f8c"/><rect x="146" y="128" width="98" height="28" rx="10" fill="url(#mir)"/>
+<clipPath id="mc"><rect x="146" y="128" width="98" height="28" rx="10"/></clipPath><g clip-path="url(#mc)">
+<ellipse cx="171" cy="149" rx="17" ry="18" fill="#d89a72"/><path d="M153 142q0-13 18-13t18 13q-4-5-8-3-4-3-10 0-6-3-10 0-5-2-8 3z" fill="#5a341f"/>
+<path d="M203 160v-20q2-12 18-12t18 12v20z" fill="#6e2f1a"/><ellipse cx="221" cy="150" rx="14" ry="17" fill="#eab08c"/><path d="M204 143q2-14 17-14t17 14q-4-4-8-2-5-3-9 0-5-3-9 0-4-2-8 2z" fill="#7d3820"/>
+<g id="eyes"><g fill="#fff"><circle cx="164.500" cy="147" r="5"/><circle cx="177.500" cy="147" r="5"/><circle cx="215" cy="148" r="5"/><circle cx="227" cy="148" r="5"/></g><g fill="#5d8a45"><circle cx="165" cy="148" r="2.800"/><circle cx="177" cy="148" r="2.800"/></g><g fill="#3f6f9e"><circle cx="215.500" cy="148" r="2.800"/><circle cx="226.500" cy="148" r="2.800"/></g><g fill="#140c10"><circle cx="165" cy="148" r="1.400"/><circle cx="177" cy="148" r="1.400"/><circle cx="215.500" cy="148" r="1.400"/><circle cx="226.500" cy="148" r="1.400"/></g></g>
+<path d="M159.500 146.500a5 5 0 0 1 10 0zM172.500 146.500a5 5 0 0 1 10 0z" fill="#c98a63"/><path d="M159 139l10 2M183 139l-10 2" stroke="#43240f" stroke-width="2.200" stroke-linecap="round"/><path d="M210 140l9-1M232 140l-9-1" stroke="#5c2713" stroke-width="2" stroke-linecap="round"/><circle cx="171" cy="154" r="3.500" fill="#e8895a"/><circle cx="221" cy="154" r="3.300" fill="#f2976c"/></g>
+<g class="charm" id="charm" style="transform-origin:212px 158px"><path d="M212 158V180" stroke="#e8d9ff" stroke-width="1.3"/><path d="M216 178a12 12 0 1 0 6 20a10 10 0 0 1-6-20z" fill="#ffd778"/><path d="M220 181l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.8-3.2 1.8.7-3.6-2.7-2.5 3.7-.4z" fill="#fff3cf"/></g>
+<!-- Lenkrad -->
+<g class="wheel" id="wheel" style="transform-origin:66px 418px"><circle cx="66" cy="418" r="58" fill="none" stroke="#070918" stroke-width="12"/><circle cx="66" cy="418" r="58" fill="none" stroke="#49528c" stroke-width="2" opacity=".8"/><path d="M12 418H120" stroke="#11152f" stroke-width="13"/></g>
+<!-- Armaturenbrett -->
+<path d="M-12 402Q60 384 118 384H272Q330 384 402 402V856H-12Z" fill="url(#dash)"/><path d="M-12 403Q60 385 118 385H272Q330 385 402 403" fill="none" stroke="#7682cf" stroke-width="1.5" opacity=".7"/>
+<g id="shelf"></g>
+<!-- Mittelkonsole -->
+<path d="M100 545H290L312 856H78Z" fill="#0c1026" stroke="#2c3462"/>
+<rect x="110" y="546" width="170" height="20" rx="8" fill="#05070f"/><path d="M116 552h72M116 556h72M116 560h72M202 552h72M202 556h72M202 560h72" stroke="#333c70" stroke-width="2"/><path d="M114 572H276" stroke="#a78bff" stroke-width="2.5" stroke-linecap="round"/><path d="M114 572H276" stroke="#a78bff" stroke-width="7" filter="url(#gl2)"/>
+<g fill="#161b3d" stroke="#49528c"><circle cx="126" cy="592" r="11"/><circle cx="264" cy="592" r="11"/></g><g font-family="Fredoka" font-size="9" font-weight="600" fill="#cdd5ff" text-anchor="middle"><text x="126" y="595">21°</text><text x="264" y="595">22°</text><text x="195" y="596" letter-spacing="2">P R N D</text></g>
+<path d="M118 618Q195 608 272 618L288 800H102Z" fill="#080b1c"/>
+<rect x="132" y="630" width="42" height="58" rx="14" fill="#1b2146" stroke="#3c457d"/><rect x="146" y="616" width="14" height="44" rx="7" fill="#525da5"/><circle cx="153" cy="620" r="12" fill="#7582d8"/><circle cx="149" cy="616" r="4" fill="#b8c1ff"/>
+<ellipse cx="230" cy="692" rx="31" ry="9" fill="#02030a"/><path d="M203 632h54l-6 58q-21 7-42 0z" fill="#fff0d9"/><path d="M205.500 650h49l-2.500 25h-44z" fill="#ff6f91"/><path d="M230 671c-12-8-9-16-4-16 3 0 4 3 4 3s1-3 4-3c5 0 8 8-4 16z" fill="#fff"/><path d="M200 632q0-8 8-9h44q8 1 8 9z" fill="#5b3a52"/>
+<g transform="rotate(-9 190 748)"><rect x="150" y="716" width="82" height="58" rx="5" fill="#efe2c4"/><path d="M158 764q14-28 30-20t20-14 18-4" stroke="#e2703a" stroke-width="3" fill="none" stroke-dasharray="5 4"/><path d="M176 716v58M204 716v58" stroke="#c9b68d"/><circle cx="224" cy="727" r="4" fill="#d73b52"/></g>
+</svg>
+<canvas id="cast"></canvas>
+<svg viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><!-- Sitze -->
+<g id="seats">
+<path d="M34 436v-26M82 436v-26M310 436v-26M358 436v-26" stroke="#8790c8" stroke-width="5"/>
+<path d="M12 396q46-10 92 0l4 22q-50 12-100 0zM288 396q46-10 92 0l4 22q-50 12-100 0z" fill="#30284f" stroke="#5b4f8a"/>
+<path id="s1" d="M-12 440Q20 428 58 428Q96 428 104 446Q114 520 112 620Q116 740 130 856H-12Z" fill="url(#seat)"/><path d="M-12 440Q20 428 58 428Q96 428 104 446Q114 520 112 620Q116 740 130 856H-12Z" fill="url(#quilt)"/>
+<path d="M402 440Q370 428 332 428Q294 428 286 446Q276 520 278 620Q274 740 260 856H402Z" fill="url(#seat)"/><path d="M402 440Q370 428 332 428Q294 428 286 446Q276 520 278 620Q274 740 260 856H402Z" fill="url(#quilt)"/>
+<path d="M58 430Q95 430 102 447Q112 520 110 620M332 430Q295 430 288 447Q278 520 280 620" stroke="#ffb07a" stroke-width="1.500" stroke-dasharray="5 4" fill="none" opacity=".75"/>
+<path d="M4 496H92M298 496H386" stroke="#a78bff" stroke-width="2.500" stroke-linecap="round"/><path d="M4 496H92M298 496H386" stroke="#a78bff" stroke-width="7" filter="url(#gl2)"/>
+<path d="M-12 590q50 14 106 0l6 130q-60 14-112 0z" fill="#171330" stroke="#4b3f78"/><path d="M402 590q-50 14-106 0l-6 130q60 14 112 0z" fill="#171330" stroke="#4b3f78"/>
+<g transform="rotate(-7 44 580)"><rect x="18" y="548" width="52" height="60" rx="4" fill="#ffcf5d"/><path d="M18 566h52" stroke="#e0622f" stroke-width="10"/><path d="M28 590c7-9 13 4 20-4s8 2 13-3" stroke="#a04b22" stroke-width="3" fill="none"/></g><path d="M-12 590q50 14 106 0l1 22q-54 14-107 0z" fill="#201a40"/>
+<path d="M322 562q-10-14-9-25M342 562q10-14 9-25" stroke="#6cae2e" stroke-width="3" fill="none"/><circle cx="313" cy="536" r="5" fill="#ffc61a"/><circle cx="351" cy="536" r="5" fill="#ffc61a"/><ellipse cx="332" cy="580" rx="25" ry="22" fill="#86c93f"/><circle cx="322" cy="576" r="7" fill="#fff"/><circle cx="342" cy="576" r="7" fill="#fff"/><circle cx="323" cy="577" r="3.600" fill="#4b2a7a"/><circle cx="341" cy="577" r="3.600" fill="#4b2a7a"/><path d="M314 567l12-3M350 567l-12-3" stroke="#47801c" stroke-width="2.500" stroke-linecap="round"/><path d="M402 590q-50 14-106 0l-1 22q54 14 107 0z" fill="#201a40"/>
+<circle cx="76" cy="530" r="9" fill="#7fe7c4"/><path d="M72 530l3 3 6-6" stroke="#0c3a33" stroke-width="2" fill="none"/>
+</g>
+</svg>
+<div id="hud"><i id="lim">80</i><span><span id="kmh">0</span><small>km/h</small></span><span id="clk"></span></div>
+<div id="scr"><div id="page"></div><div id="foot"><span><svg viewBox="0 0 24 24" fill="#ff6f91"><path d="M12 21C-4 11 4 2 9 4c2 1 3 3 3 3s1-2 3-3c5-2 13 7-3 17z"/></svg><b id="fL">0</b></span><span><svg viewBox="0 0 24 24" fill="#7fe7c4"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-12 20-12 20 0z"/></svg><b id="fF">0</b></span><span><svg viewBox="0 0 24 24" fill="#ffc861"><path d="M2 8h20v5H2zM4 14h16v8H4zM12 8C4 8 5 1 9 3c2 1 3 5 3 5s1-4 3-5c4-2 5 5-3 5z"/></svg><b id="fG">0</b></span></div><div id="dot"></div></div>
+</div>
+<div id="sweep"></div>
+<div class="bub" id="b1"></div><div class="bub" id="b2"></div><div class="bub" id="b3"></div>
+<canvas id="fx"></canvas>
+</div>
+
+<div id="panel"><form id="form">
+<h1>Nachtfahrt Live</h1><p>Die zwei aus deinen Videos fahren, das Navi ist beleidigt, und deine Zuschauer bestimmen die Reise.</p>
+<div id="liveBox"><label for="user">Dein TikTok-Name</label><input type="text" id="user" placeholder="ohne @" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+<label for="key">API-Schlüssel von <a href="https://www.eulerstream.com" target="_blank" rel="noopener">eulerstream.com</a></label><input type="password" id="key" autocomplete="off">
+<label for="bad">Gesperrte Wörter in Namen (mit Komma)</label><input type="text" id="bad" autocapitalize="off"></div>
+<div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="tts">Namen vorlesen</label></div>
+<button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt ohne TikTok</button>
+<p id="st" role="status"></p>
+<div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
+<p style="margin:12px 0 0;font-size:14px">Während der Fahrt: lange auf den Bildschirm drücken öffnet dieses Menü.</p>
+</form></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>
