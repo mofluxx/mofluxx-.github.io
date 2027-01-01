@@ -70,7 +70,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 #st{min-height:22px;font-size:14px;color:var(--mint);margin:10px 0 0!important}a{color:var(--gold)}
 #stage .charm,#stage .wheel,#stage .wip{transform-box:view-box}
 @media (prefers-reduced-motion:reduce){#page.in,.bub{animation:none;transition:none}}
-</style></head><body>
+</style><style>.pl{display:flex;gap:6px;margin:4px 0 12px}.pl button{flex:1;margin:0!important;min-height:44px;opacity:.55;background:#232a52!important;color:#fff!important}.pl button.an{opacity:1;background:#ff5c8d!important;color:#1a0a14!important}#page.ev.neu{background:linear-gradient(160deg,#1f6f6a,#1d3f78)}</style></head><body>
 <div id="stage">
 <canvas id="gl"></canvas><div id="vig"></div>
 <div id="car"><svg viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -158,19 +158,23 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 
 <div id="panel"><form id="form">
 <h1>Nachtfahrt Live</h1><p>Die zwei aus deinen Videos fahren, das Navi ist beleidigt, und deine Zuschauer bestimmen die Reise.</p>
-<div id="liveBox"><label for="user">Dein TikTok-Name</label><input type="text" id="user" placeholder="ohne @" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+<div id="liveBox"><div class="pl" role="group" aria-label="Plattform"><button type="button" id="pTT">TikTok</button><button type="button" id="pYT">YouTube</button></div><div id="boxTT"><label for="user">Dein TikTok-Name</label><input type="text" id="user" placeholder="ohne @" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
 <label for="key">API-Schlüssel von <a href="https://www.eulerstream.com" target="_blank" rel="noopener">eulerstream.com</a></label><input type="password" id="key" autocomplete="off">
-<label for="goal">Like-Ziel im Stream</label><input type="text" inputmode="numeric" id="goal" value="1000" autocomplete="off">
+<label for="goal">Like-Ziel im Stream</label><input type="text" inputmode="numeric" id="goal" value="1000" autocomplete="off"></div>
+<div id="boxYT" hidden><label for="ytn">Link zu deinem LIVE oder dein Kanal</label><input type="text" id="ytn" placeholder="youtube.com/live/… oder @kanal" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+<label for="ytk">Google-Schlüssel (YouTube Data API v3)</label><input type="password" id="ytk" autocomplete="off">
+<label for="ytg">Like-Ziel im Stream</label><input type="text" inputmode="numeric" id="ytg" value="50" autocomplete="off">
+<div class="ch" style="margin-top:10px"><label><input type="checkbox" id="ytsc">Super Chats sind freigeschaltet</label></div></div>
 <label for="bad">Weitere gesperrte Wörter (mit Komma)</label><input type="text" id="bad" autocapitalize="off"></div>
 <div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="voc" checked>Stimmen</label><label><input type="checkbox" id="kam" checked>Kamerawechsel</label><label><input type="checkbox" id="tts" checked>Namen vorlesen</label><label><input type="checkbox" id="eco">Strom sparen</label></div>
-<button type="button" class="s" id="stil">Grafik</button><button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt ohne TikTok</button>
+<button type="button" class="s" id="stil">Grafik</button><button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt</button>
 <p id="st" role="status"></p>
 <div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
 <p style="margin:12px 0 0;font-size:14px">Während der Fahrt: lange auf den Bildschirm drücken öffnet dieses Menü.</p>
 </form></div>
 <script>addEventListener('error',e=>{if(e.message)document.getElementById('st').textContent='Start fehlgeschlagen: '+e.message})</script>
 <script src="three.min.js"></script>
-<script src="texte.js?v=19"></script>
-<script src="stimmen.js?v=19"></script>
-<script src="game.js?v=19"></script>
+<script src="texte.js?v=20"></script>
+<script src="stimmen.js?v=20"></script>
+<script src="game.js?v=20"></script>
 </body></html>

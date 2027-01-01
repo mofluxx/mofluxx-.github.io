@@ -82,6 +82,7 @@ window.TX = {
   stauweg: [['h', 'Es geht weiter!', 'froh']],
   tank: [['h', 'Kurz tanken.'], ['s', 'Bring mir Chips mit!', 'froh']],
   teuer: [['h', 'Wie teuer?', 'schock'], ['n', 'Lauf doch.']],
+  panneyt: [['h', 'Das klang nicht gut.', 'schock'], ['s', 'Helft uns! Schreibt was in den Chat!', 'schock']],
   panne: [['h', 'Das klang nicht gut.', 'schock'], ['s', 'Helft uns! Tippt auf den Bildschirm!', 'schock']],
   repariert: [['s', 'Ihr seid die Besten!', 'froh'], ['h', 'Hab ich selbst repariert.', 'froh'], ['n', 'Hat er nicht.']],
   allein: [['n', 'Ich mach das schon. Wie immer.']],
