@@ -16,6 +16,7 @@ body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-to
 #stage{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:#0a0e22}
 #stage>*{position:absolute}
 #gl{left:0;top:84px;width:390px;height:330px}
+#stage svg.front{display:none}#stage.fv svg.front{display:block}#stage.fv #car>svg:not(.front){display:none}#stage.fv #b1{left:36px;top:178px;border-bottom-left-radius:15px;transform-origin:50% 100%}#stage.fv #b2{right:30px;top:178px;border-bottom-right-radius:15px;transform-origin:50% 100%}#stage.fv #b3{bottom:554px;right:116px!important;border-bottom-right-radius:15px}#stage.fv #b4{top:206px;right:116px;border-bottom-right-radius:15px}#cut{inset:0;background:#04050f;opacity:0;pointer-events:none}#foto{left:30px;top:150px;width:330px;height:250px;border:9px solid #fff;border-bottom-width:30px;box-shadow:0 8px 30px #000a;opacity:0;pointer-events:none;color:#222;font-weight:600;font-size:15px;transform:rotate(-2deg)}#foto.on{opacity:1}#foto span{position:absolute;bottom:-26px;left:4px}
 #vig{left:0;top:84px;width:390px;height:330px;background:radial-gradient(75% 80% at 50% 55%,transparent 55%,rgba(5,6,25,.5) 100%),linear-gradient(115deg,transparent 30%,rgba(210,225,255,.05) 31% 38%,transparent 39% 43%,rgba(210,225,255,.035) 44% 46%,transparent 47%)}
 #car{inset:0}#hud,#scr{position:absolute}#car>svg{position:absolute;left:-12px;top:-12px;width:414px;height:868px}
 #cast{position:absolute;left:0;top:200px;width:390px;height:330px}
@@ -100,7 +101,21 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <ellipse cx="230" cy="692" rx="31" ry="9" fill="#02030a"/><path d="M203 632h54l-6 58q-21 7-42 0z" fill="#fff0d9"/><path d="M205.500 650h49l-2.500 25h-44z" fill="#ff6f91"/><path d="M230 671c-12-8-9-16-4-16 3 0 4 3 4 3s1-3 4-3c5 0 8 8-4 16z" fill="#fff"/><path d="M200 632q0-8 8-9h44q8 1 8 9z" fill="#5b3a52"/>
 <g transform="rotate(-9 190 748)"><rect x="150" y="716" width="82" height="58" rx="5" fill="#efe2c4"/><path d="M158 764q14-28 30-20t20-14 18-4" stroke="#e2703a" stroke-width="3" fill="none" stroke-dasharray="5 4"/><path d="M176 716v58M204 716v58" stroke="#c9b68d"/><circle cx="224" cy="727" r="4" fill="#d73b52"/></g>
 </svg>
+<svg class="front" viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="fro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1028"/><stop offset="1" stop-color="#2a3261"/></linearGradient><linearGradient id="fse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54477f"/><stop offset=".5" stop-color="#372d5c"/><stop offset="1" stop-color="#1b1634"/></linearGradient></defs>
+<path fill="url(#fro)" fill-rule="evenodd" d="M-12-12H402V440H-12ZM72 138Q195 120 318 138Q330 141 333 152L352 318Q353 330 340 331H50Q37 330 38 318L57 152Q60 141 72 138ZM36 150L14 330H-12V150ZM354 150L376 330H402V150Z"/>
+<path d="M72 138Q195 120 318 138Q330 141 333 152L352 318Q353 330 340 331H50Q37 330 38 318L57 152Q60 141 72 138Z" fill="none" stroke="#05070f" stroke-width="5"/><path d="M60 300H330M62 284H328M64 268H326M66 252H324" stroke="#ff8a5a" stroke-width="1" opacity=".16"/>
+<path d="M0 60Q195 34 390 60" stroke="#11163a" stroke-width="3" fill="none"/><rect x="150" y="74" width="90" height="26" rx="12" fill="#161b3d" stroke="#3d4680"/><rect x="164" y="81" width="62" height="12" rx="6" fill="#ffe9ba"/><rect x="156" y="76" width="78" height="22" rx="11" fill="#ffe3a0" opacity=".22"/>
+<path d="M-12 352Q60 330 195 332Q330 330 402 352V470H-12Z" fill="#231d42"/><path d="M-12 352Q60 330 195 332Q330 330 402 352" fill="none" stroke="#6b5fa8" stroke-width="1.500"/><path d="M195 334V460" stroke="#17122f" stroke-width="3"/>
+<g fill="url(#fse)" stroke="#7466ab" stroke-width="1.200"><rect x="34" y="262" width="92" height="64" rx="22"/><rect x="264" y="262" width="92" height="64" rx="22"/><path d="M14 470Q12 352 36 338Q80 322 124 338Q150 352 146 470ZM244 470Q240 352 266 338Q310 322 354 338Q378 352 376 470Z"/></g><path d="M60 326v14M100 326v14M290 326v14M330 326v14" stroke="#8790c8" stroke-width="5"/>
+<path d="M24 460Q22 360 42 348M136 460Q140 360 120 348M254 460Q250 360 272 348M366 460Q368 360 348 348" stroke="#ffb07a" stroke-width="1.500" stroke-dasharray="5 4" fill="none" opacity=".7"/>
+<g transform="translate(195 322)"><path d="M-10-28q-8-14-7-24M10-28q8-14 7-24" stroke="#6cae2e" stroke-width="3" fill="none"/><circle cx="-17" cy="-54" r="5" fill="#ffc61a"/><circle cx="17" cy="-54" r="5" fill="#ffc61a"/><ellipse cy="-10" rx="24" ry="21" fill="#86c93f"/><circle cx="-9" cy="-13" r="6.500" fill="#fff"/><circle cx="9" cy="-13" r="6.500" fill="#fff"/><circle cx="-8" cy="-12" r="3.300" fill="#4b2a7a"/><circle cx="8" cy="-12" r="3.300" fill="#4b2a7a"/><path d="M-7 1q7 5 14 0" stroke="#47801c" stroke-width="2" fill="none"/></g>
+</svg>
 <canvas id="cast"></canvas>
+<svg class="front" viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4378"/><stop offset=".08" stop-color="#232a52"/><stop offset=".5" stop-color="#141936"/><stop offset="1" stop-color="#070918"/></linearGradient><filter id="fgl" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M-12 408Q40 396 100 396H290Q350 396 402 408V856H-12Z" fill="url(#fda)"/><path d="M-12 409Q40 397 100 397H290Q350 397 402 409" fill="none" stroke="#7682cf" stroke-width="1.500" opacity=".8"/>
+<path d="M-12 470H96M294 470H402" stroke="#a78bff" stroke-width="2.500"/><path d="M-12 470H96M294 470H402" stroke="#a78bff" stroke-width="7" filter="url(#fgl)"/><g fill="#05070f" stroke="#333c70"><rect x="4" y="424" width="84" height="28" rx="9"/><rect x="302" y="424" width="84" height="28" rx="9"/></g><path d="M12 433h68M12 438h68M12 443h68M310 433h68M310 438h68M310 443h68" stroke="#333c70" stroke-width="2"/>
+<rect x="20" y="560" width="350" height="120" rx="22" fill="#10142c" stroke="#2c3462"/><rect x="172" y="576" width="46" height="9" rx="4.500" fill="#3d4680"/><path d="M-12 720Q195 700 402 720V856H-12Z" fill="#0a0d20"/><circle cx="62" cy="515" r="15" fill="#0c1026" stroke="#3d4680" stroke-width="2"/><circle cx="328" cy="515" r="15" fill="#0c1026" stroke="#3d4680" stroke-width="2"/><path d="M62 505v8M328 505v8" stroke="#ffc861" stroke-width="2.500" stroke-linecap="round"/>
+<g transform="rotate(7 300 630)"><rect x="262" y="598" width="66" height="50" rx="4" fill="#ffe27a"/><path d="M270 612h48M270 622h40M270 632h28" stroke="#b98f2c" stroke-width="2.500" stroke-linecap="round"/></g><g transform="rotate(-6 90 626)"><rect x="52" y="596" width="74" height="54" rx="4" fill="#fff"/><rect x="57" y="601" width="64" height="38" fill="#5fb4e8"/><circle cx="76" cy="622" r="9" fill="#e0a07a"/><circle cx="101" cy="622" r="9" fill="#f0b595"/><path d="M67 619q9-10 18 0M92 619q9-10 18 0" stroke="#5a341f" stroke-width="4" fill="none"/></g></svg>
 <svg viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><!-- Sitze -->
 <g id="seats">
 <path d="M34 436v-26M82 436v-26M310 436v-26M358 436v-26" stroke="#8790c8" stroke-width="5"/>
@@ -119,7 +134,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <div id="scr"><div id="page"></div><div id="foot"><span><svg viewBox="0 0 24 24" fill="#ff6f91"><path d="M12 21C-4 11 4 2 9 4c2 1 3 3 3 3s1-2 3-3c5-2 13 7-3 17z"/></svg><b id="fL">0</b></span><span><svg viewBox="0 0 24 24" fill="#7fe7c4"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-12 20-12 20 0z"/></svg><b id="fF">0</b></span><span><svg viewBox="0 0 24 24" fill="#ffc861"><path d="M2 8h20v5H2zM4 14h16v8H4zM12 8C4 8 5 1 9 3c2 1 3 5 3 5s1-4 3-5c4-2 5 5-3 5z"/></svg><b id="fG">0</b></span></div><div id="dot"></div></div>
 </div>
 <div id="sweep"></div>
-<div class="bub" id="b1"></div><div class="bub" id="b2"></div><div class="bub" id="b3"></div><div class="bub" id="b4"></div><div id="disco"></div><div id="flash"></div>
+<div class="bub" id="b1"></div><div class="bub" id="b2"></div><div class="bub" id="b3"></div><div class="bub" id="b4"></div><div id="foto"><span></span></div><div id="disco"></div><div id="cut"></div><div id="flash"></div>
 <canvas id="fx"></canvas>
 </div>
 
@@ -129,7 +144,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <label for="key">API-Schlüssel von <a href="https://www.eulerstream.com" target="_blank" rel="noopener">eulerstream.com</a></label><input type="password" id="key" autocomplete="off">
 <label for="goal">Like-Ziel im Stream</label><input type="text" inputmode="numeric" id="goal" value="1000" autocomplete="off">
 <label for="bad">Weitere gesperrte Wörter (mit Komma)</label><input type="text" id="bad" autocapitalize="off"></div>
-<div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="voc" checked>Stimmen</label><label><input type="checkbox" id="tts">Namen vorlesen</label><label><input type="checkbox" id="eco">Strom sparen</label></div>
+<div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="voc" checked>Stimmen</label><label><input type="checkbox" id="kam" checked>Kamerawechsel</label><label><input type="checkbox" id="tts">Namen vorlesen</label><label><input type="checkbox" id="eco">Strom sparen</label></div>
 <button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt ohne TikTok</button>
 <p id="st" role="status"></p>
 <div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
@@ -137,7 +152,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 </form></div>
 <script>addEventListener('error',e=>{if(e.message)document.getElementById('st').textContent='Start fehlgeschlagen: '+e.message})</script>
 <script src="three.min.js"></script>
-<script src="texte.js?v=4"></script>
-<script src="stimmen.js?v=4"></script>
-<script src="game.js?v=4"></script>
+<script src="texte.js?v=5"></script>
+<script src="stimmen.js?v=5"></script>
+<script src="game.js?v=5"></script>
 </body></html>
