@@ -130,6 +130,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
 <p style="margin:12px 0 0;font-size:14px">Während der Fahrt: lange auf den Bildschirm drücken öffnet dieses Menü.</p>
 </form></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>addEventListener('error',e=>{if(e.message)document.getElementById('st').textContent='Start fehlgeschlagen: '+e.message})</script>
+<script src="three.min.js"></script>
 <script src="game.js"></script>
 </body></html>
