@@ -213,3 +213,8 @@ T.schaetzen = [['Wie hoch ist der Eiffelturm?', 330, 'm'], ['Wie hoch ist die Zu
 T.menue = [['Pommes', 'Burger'], ['Pizza', 'Döner'], ['Eis', 'Milchshake'], ['Nuggets', 'Salat'], ['Nudeln', 'Sushi'], ['Cola', 'Kakao']];
 T.sitz = ['Sind wir bald da?', 'Hier ist es gemütlich!', 'Kann ich das Fenster aufmachen?', 'Das Alien riecht nach Kuh.', 'Wer hat hier Krümel gemacht?', 'Ich winke euch allen!', 'Mir ist nur ein bisschen schlecht.', 'Der Gurt klemmt.', 'Darf ich die Musik aussuchen?', 'Bester Sitzplatz der Welt!'];
 })();
+// Ohne Alien: alle Saetze von und ueber das Alien entfernen
+(() => { const T = window.TX, zeile = l => Array.isArray(l) && typeof l[1] === 'string' && /^[hsna]$/.test(l[0]), weg = l => l[0] === 'a' || /\baliens?\b/i.test(l[1]);
+T.ufo = [['h', 'Ist das mein Onkel?', 'schock'], ['s', 'Da fliegt eine Kuh!', 'schock'], ['h', 'Nehmt die Kuh, nicht das Auto!', 'schock']];
+delete T.kAlien; T.sitz = T.sitz.filter(t => !/alien/i.test(t));
+for (const k in T) { const a = T[k]; if (!Array.isArray(a) || ['fragen', 'schaetzen', 'menue', 'sitz', 'navi', 'blick'].includes(k)) continue; T[k] = a.filter(x => zeile(x) ? !weg(x) : !x.some(weg)) } })();
