@@ -125,3 +125,91 @@ window.TX = {
     ['Wie viele Tasten hat ein Klavier?', '88', '66'], ['Woraus besteht Glas vor allem?', 'Sand', 'Salz'], ['Wasser kocht auf Meereshöhe bei …', '100 °C', '80 °C'], ['Welche Farbe geben Blau und Gelb?', 'Grün', 'Lila']
   ]
 };
+// wird an texte.js angehängt
+(() => { const T = window.TX, f = 'froh', o = 'schock', w = 'sauer';
+T.x.push(
+ [['h', 'Ich hab das Auto gewaschen.', f], ['s', 'Womit, mit Schlamm?', w]],
+ [['s', 'Was steht da auf dem Schild?'], ['h', 'Zu schnell. Also ich.', f]],
+ [['h', 'Hast du meine Sonnenbrille gesehen?'], ['s', 'Es ist Nacht.', o]],
+ [['s', 'Wir fahren im Kreis.', w], ['h', 'Aber in einem schönen.', f]],
+ [['n', 'In 200 Metern: eine falsche Entscheidung.'], ['h', 'Links oder rechts?']],
+ [['a', 'Warum habt ihr nur zwei Augen?'], ['s', 'Warum hast du keine Hose?', o]],
+ [['h', 'Ich spare Sprit.', f], ['s', 'Wir stehen ja auch.', w]],
+ [['s', 'Hast du die Karte dabei?'], ['h', 'Ja, die Pizzakarte.', f]],
+ [['h', 'Ich bin ein Naturtalent.', f], ['n', 'Die Natur möchte das zurück.']],
+ [['s', 'Kannst du mal leiser kauen?', w], ['h', 'Ich kaue gar nicht.', o], ['a', 'Entschuldigung.']],
+ [['h', 'Wie heißt die Straße hier?'], ['n', 'Sackgasse.']],
+ [['s', 'Ich hab die Tickets vergessen.', o], ['h', 'Welche Tickets?', o]],
+ [['h', 'Mein Arm ist eingeschlafen.'], ['s', 'Der hat es gut.']],
+ [['a', 'Bei uns dauert ein Tag elf Stunden.'], ['h', 'Dann hätte ich längst Feierabend!', f]],
+ [['s', 'Warum hast du zwei Socken an?'], ['h', 'Wie viele denn sonst?', o], ['s', 'Zwei GLEICHE.', w]],
+ [['h', 'Ich fahr den besten Umweg der Welt.', f], ['n', 'Das stimmt leider.']],
+ [['s', 'Sag mal, lenkst du noch?', o], ['h', 'Ich dachte, du machst das.', o]],
+ [['h', 'Kennst du den kürzesten Witz?', f], ['s', 'Deinen Führerschein.']],
+ [['n', 'Ich habe ein Update bekommen.'], ['h', 'Und?'], ['n', 'Ich mag dich immer noch nicht.']],
+ [['s', 'Da vorne ist ein Restaurant!', f], ['h', 'Da war eins.']],
+ [['a', 'Ich hab eurem Auto einen Namen gegeben.'], ['s', 'Oh, welchen?', f], ['a', 'Schrott.']],
+ [['h', 'Der Blinker ist kaputt.'], ['s', 'Du benutzt ihn doch eh nie.', w]],
+ [['s', 'Wann hast du zuletzt geduscht?'], ['h', 'Gestern hat es geregnet.', f]],
+ [['h', 'Ich fahre mit Gefühl.', f], ['s', 'Mit welchem?'], ['n', 'Angst. Meiner.']],
+ [['s', 'Wir brauchen neue Reifen.'], ['h', 'Die alten sind doch noch rund.', f]],
+ [['h', 'Warum hupen die alle?'], ['s', 'Weil du schläfst!', o]],
+ [['a', 'Ich hab Heimweh.'], ['h', 'Ich auch. Nach dem Sofa.', f]],
+ [['s', 'Erzähl mir was, was ich nicht weiß.'], ['h', 'Ich hab kein Geld dabei.', o]],
+ [['h', 'Ich hab einen Plan.', f], ['n', 'Oh nein.']],
+ [['s', 'Hast du das Fenster offen?'], ['h', 'Da ist gar kein Fenster mehr.', o]],
+ [['h', 'Kaffee hilft gegen alles.', f], ['s', 'Nicht gegen dich.']],
+ [['n', 'Achtung, Stau.'], ['h', 'Wo?', o], ['n', 'In deinem Kopf.']],
+ [['s', 'Deine Mutter hat angerufen.'], ['h', 'Was wollte sie?'], ['s', 'Dass ich fahre.', f]],
+ [['h', 'Ich seh alles.', f], ['s', 'Und den LKW?', o], ['h', 'Welchen LKW?', o]],
+ [['a', 'Was ist ein Montag?'], ['h', 'Das willst du nicht wissen.', w]],
+ [['s', 'Wo ist eigentlich unser Gepäck?'], ['h', 'Im Kofferraum.'], ['s', 'Der ist OFFEN!', o]],
+ [['h', 'Ich bin gar nicht müde.', f], ['s', 'Du hast gerade geträumt.']],
+ [['s', 'Singst du etwa?'], ['h', 'Das war das Getriebe.', o]],
+ [['h', 'Früher war hier alles Wald.'], ['s', 'Hier IST alles Wald.']],
+ [['n', 'Bitte anschnallen.'], ['h', 'Bin ich doch.'], ['n', 'Ich meinte mich.']],
+ [['s', 'Wie viel Uhr ist es in Australien?'], ['h', 'Die haben auch Uhren?', o]],
+ [['a', 'Mein Raumschiff hat keinen Rückwärtsgang.'], ['n', 'Seines auch nicht.']],
+ [['h', 'Ich hab uns Essen gemacht.', f], ['s', 'Das ist ein Duftbaum.', o]],
+ [['s', 'Hast du Angst vorm Dunkeln?'], ['h', 'Nur wenn das Licht aus ist.', o]],
+ [['h', 'Wetten, ich schaff das in einem Zug?', f], ['s', 'Nimm lieber den Zug.']],
+ [['s', 'Ich muss dir was beichten.', o], ['h', 'Du hast die Chips gegessen.', w], ['s', 'Alle.', f]],
+ [['h', 'Was blinkt da so rot?'], ['n', 'Alles.']],
+ [['a', 'Darf ich eine Kuh behalten?'], ['s', 'Nein.', w], ['a', 'Eine kleine?']],
+ [['s', 'Du hast Ketchup im Gesicht.'], ['h', 'Für später.', f]],
+ [['h', 'Ich kann mit den Knien lenken.', f], ['s', 'Und ich kann zu Fuß gehen.', w]]);
+Object.assign(T, {
+ mit: [['s', 'Hinten ist noch ein Platz frei!', f], ['h', 'Rein mit dir! Anschnallen!', f], ['s', 'Rutsch rein, es wird kuschelig!', f], ['h', 'Nicht auf das Alien setzen!', o]],
+ raus: [['s', 'Tschüss, komm bald wieder!', f], ['h', 'Hat noch jemand Kleingeld für die Fahrt?', f]],
+ fast: [['h', 'Gleich haben wir es geschafft!', f], ['s', 'Die nächste Stadt! Ich seh schon Licht!', f]],
+ ankunft: [['s', 'Wir sind da! Foto, schnell!', f], ['h', 'Angekommen! Und nur dreimal verfahren.', f], ['n', 'Ziel erreicht. Ich bin selbst überrascht.']],
+ finale: [['h', 'Wir haben es wirklich geschafft!', o], ['s', 'Danke an euch alle! Ohne euch wären wir noch in der Einfahrt.', f]],
+ polizei: [['s', 'Da ist die Polizei! Fahr rechts ran!', o], ['h', 'Ganz ruhig. Was soll ich sagen?', o]],
+ polizeiA: [['h', 'Ich war zu schnell. Tut mir leid.'], ['s', 'Ehrlich? Er lässt uns fahren!', f]],
+ polizeiB: [['h', 'Ich bin Rennfahrer. Das muss so.', f], ['s', 'Das kostet jetzt achtzig Euro.', w]],
+ tramper: [['s', 'Guck mal, da steht ein Tramper!', f], ['h', 'Sollen wir den mitnehmen?']],
+ tramperA: [['h', 'Steig ein! Wohin soll es gehen?', f], ['s', 'Er sagt: egal, Hauptsache weg.', f]],
+ tramperB: [['h', 'Sorry, das Auto ist voll!'], ['s', 'Du hast ihm gerade gewunken.', w]],
+ drive: [['h', 'Ein Drive-in! Ich hab so Hunger!', f], ['s', 'Was wollen wir bestellen?', f]],
+ driveA: [['h', 'Zehnmal das Erste, bitte!', f], ['s', 'Und für mich ein Wasser.']],
+ driveB: [['h', 'Zehnmal das Zweite, bitte!', f], ['s', 'Und für mich auch eins. Na gut, zwei.', f]],
+ wasch: [['s', 'Eine Waschanlage! Endlich!', f], ['h', 'Welches Programm nehmen wir?']],
+ waschA: [['s', 'So viel Schaum! Wie schön!', f], ['h', 'Ich hab das Fenster offen gelassen.', o]],
+ waschB: [['h', 'Turbo-Trockner! Haltet eure Haare fest!', f], ['s', 'Meine Frisur!', o]],
+ schaetz: [['n', 'Schätzfrage! Schreibt eine Zahl.'], ['n', 'Jetzt wird geschätzt. Zahl in den Chat.']],
+ naechst: [['s', 'Kommt ihr nächstes Mal wieder? Wir fahren auf jeden Fall!', f]]
+});
+T.fragen.push(
+ // Autos
+ ['Wofür steht beim Auto „PS“?', 'Pferdestärke', 'Parksystem'], ['Was bremst ohne Blockieren?', 'ABS', 'AUX'], ['Welche Farbe hat die Warnblinkleuchte?', 'Gelb', 'Blau'], ['Was lädt die Autobatterie?', 'Lichtmaschine', 'Anlasser'], ['Was kommt in einen Diesel?', 'Diesel', 'Super'], ['Wie viele Räder hat ein normales Auto auf der Straße?', '4', '6'], ['Tempolimit innerorts normal?', '50', '70'], ['Was bedeutet ein achteckiges rotes Schild?', 'Stopp', 'Parken'], ['Rettungsgasse bei zwei Spuren: wo?', 'In der Mitte', 'Ganz rechts'], ['Was misst der Drehzahlmesser?', 'Umdrehungen', 'Kilometer'], ['Was treibt ein E-Auto an?', 'Elektromotor', 'Dampf'], ['Welche Reifen sind bei Schnee Pflicht?', 'Winterreifen', 'Sommerreifen'],
+ // Gaming
+ ['Woraus besteht die Welt in Minecraft?', 'Blöcke', 'Kugeln'], ['Was explodiert in Minecraft?', 'Creeper', 'Schaf'], ['Welches Spiel hat Tetrominos?', 'Tetris', 'Pong'], ['Wie viele Spieler starten bei Fortnite klassisch?', '100', '40'], ['Was heißt „GG“?', 'Good Game', 'Get Gold'], ['Was ist ein NPC?', 'Computerfigur', 'Spielkonsole'], ['Was heißt „AFK“?', 'Nicht am Gerät', 'Sehr schnell'], ['Wie viele Felder hat ein Schachbrett?', '64', '81'], ['Was bedeutet „FPS“ bei der Grafik?', 'Bilder pro Sekunde', 'Farben pro Seite'], ['Was sammelt Pac-Man?', 'Punkte', 'Münzen'],
+ // Elektrik
+ ['Einheit der Stromstärke?', 'Ampere', 'Watt'], ['Einheit der Leistung?', 'Watt', 'Ohm'], ['Spannung in der Steckdose?', '230 V', '110 V'], ['Farbe vom Schutzleiter?', 'Grün-gelb', 'Blau'], ['Farbe vom Neutralleiter?', 'Blau', 'Braun'], ['Was leitet Strom gut?', 'Kupfer', 'Gummi'], ['Was speichert Ladung?', 'Kondensator', 'Widerstand'], ['U = R mal …?', 'I', 'P'], ['Was lässt Strom nur in eine Richtung?', 'Diode', 'Spule'], ['Netzfrequenz in Europa?', '50 Hz', '60 Hz'], ['Wofür steht LED?', 'Leuchtdiode', 'Laserdraht'], ['Was schützt vor Überstrom?', 'Sicherung', 'Schalter'],
+ // Bunt gemischt
+ ['Welches Tier schläft im Winter?', 'Igel', 'Hase'], ['Wie viele Minuten hat eine halbe Stunde?', '30', '50'], ['Hauptstadt von Spanien?', 'Madrid', 'Barcelona'], ['Hauptstadt von Kanada?', 'Ottawa', 'Toronto'], ['Wie viele Seiten hat ein Würfel?', '6', '8'], ['Was ist kein Obst?', 'Karotte', 'Birne'], ['Längster Fluss in Deutschland?', 'Rhein', 'Main'], ['Welcher Vogel kann rückwärts fliegen?', 'Kolibri', 'Adler'], ['Wie viele Knochen hat ein Hai?', 'Keine', '206'], ['Welches Land hat ein Ahornblatt auf der Flagge?', 'Kanada', 'Norwegen'], ['Welcher Monat hat manchmal 29 Tage?', 'Februar', 'April'], ['Was ist heißer?', 'Sonne', 'Lava'], ['Worauf fährt ein Zug?', 'Schienen', 'Asphalt'], ['Wie viele Ecken hat ein Dreieck?', '3', '4'], ['Woraus macht man Pommes?', 'Kartoffeln', 'Mais'], ['Größter Ozean?', 'Pazifik', 'Atlantik']);
+// Schätzfragen: Frage, Lösung, Einheit
+T.schaetzen = [['Wie hoch ist der Eiffelturm?', 330, 'm'], ['Wie hoch ist die Zugspitze?', 2962, 'm'], ['Wie viele Knochen hat ein Erwachsener?', 206, ''], ['Wie schnell ist ein Gepard höchstens etwa?', 110, 'km/h'], ['Wie lang ist ein Fußballfeld meistens?', 105, 'm'], ['Wie viele Tage braucht der Mars einmal um die Sonne?', 687, 'Tage'], ['Wie viele Stufen hat der Kölner Dom bis oben?', 533, ''], ['Wie viele Karten haben zwei Rommé-Spiele ohne Joker?', 104, ''], ['Wie viele Sekunden hat eine Stunde?', 3600, 's'], ['Wie hoch ist der Mount Everest?', 8849, 'm'], ['Wie viele Minuten hat eine Woche?', 10080, 'min'], ['Wie lang ist ein Marathon in Metern?', 42195, 'm'], ['Wann fiel die Berliner Mauer?', 1989, ''], ['Wann war die erste Mondlandung?', 1969, ''], ['Wie viele Zähne hat ein Hund?', 42, ''], ['Wie lang kann ein Blauwal etwa werden?', 30, 'm']];
+T.menue = [['Pommes', 'Burger'], ['Pizza', 'Döner'], ['Eis', 'Milchshake'], ['Nuggets', 'Salat'], ['Nudeln', 'Sushi'], ['Cola', 'Kakao']];
+T.sitz = ['Sind wir bald da?', 'Hier ist es gemütlich!', 'Kann ich das Fenster aufmachen?', 'Das Alien riecht nach Kuh.', 'Wer hat hier Krümel gemacht?', 'Ich winke euch allen!', 'Mir ist nur ein bisschen schlecht.', 'Der Gurt klemmt.', 'Darf ich die Musik aussuchen?', 'Bester Sitzplatz der Welt!'];
+})();

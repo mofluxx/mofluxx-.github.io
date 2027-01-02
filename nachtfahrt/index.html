@@ -70,9 +70,14 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 #st{min-height:22px;font-size:14px;color:var(--mint);margin:10px 0 0!important}a{color:var(--gold)}
 #stage .charm,#stage .wheel,#stage .wip{transform-box:view-box}
 @media (prefers-reduced-motion:reduce){#page.in,.bub{animation:none;transition:none}}
-</style><style>.pl{display:flex;gap:6px;margin:4px 0 12px}.pl button{flex:1;margin:0!important;min-height:44px;opacity:.55;background:#232a52!important;color:#fff!important}.pl button.an{opacity:1;background:#ff5c8d!important;color:#1a0a14!important}#page.ev.neu{background:linear-gradient(160deg,#1f6f6a,#1d3f78)}</style></head><body>
+</style><style>.pl{display:flex;gap:6px;margin:4px 0 12px}.pl button{flex:1;margin:0!important;min-height:44px;opacity:.55;background:#232a52!important;color:#fff!important}.pl button.an{opacity:1;background:#ff5c8d!important;color:#1a0a14!important}#page.ev.neu{background:linear-gradient(160deg,#1f6f6a,#1d3f78)}
+.mf{position:absolute;left:50%;top:112px;translate:-50% 0;z-index:6;font-size:13px;font-weight:600;color:#dff6ee;background:#0c1030cc;border:1px solid #7fe7c466;border-radius:12px;padding:4px 11px;width:max-content;max-width:300px;text-align:center;line-height:1.2;opacity:0;transition:opacity .4s;pointer-events:none}.mf.on{opacity:1}#stage.rv .mf{top:66px}#stage.fv .mf{translate:0 0;max-width:150px;font-size:12px;padding:3px 9px}
+#blau{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6;mix-blend-mode:screen}#blau.on{opacity:1;animation:bl .9s steps(1) infinite}@keyframes bl{0%,24%,50%,74%{background:radial-gradient(70% 45% at 12% 32%,#1d5bffb0,transparent)}25%,49%{background:none}75%,100%{background:radial-gradient(70% 45% at 88% 32%,#1d5bffb0,transparent)}}
+#wasch{position:absolute;left:0;top:84px;width:390px;height:330px;overflow:hidden;opacity:0;transition:opacity 1.2s;pointer-events:none;background:repeating-linear-gradient(100deg,#dff2ff20 0 3px,transparent 3px 14px)}#wasch.on{opacity:1}#wasch i{position:absolute;top:-20px;width:120px;height:380px;border-radius:60px;background:linear-gradient(90deg,#0009,transparent 30%,#ffffff40 50%,transparent 70%,#0009),repeating-linear-gradient(93deg,#2f6fe0 0 3px,#5aa0ff 3px 5px,#1d4fb0 5px 7px);animation:bu 2.6s ease-in-out infinite alternate}#wasch i:nth-child(2){left:150px;animation-delay:-1.3s;background:linear-gradient(90deg,#0009,transparent 30%,#ffffff40 50%,transparent 70%,#0009),repeating-linear-gradient(87deg,#ff5c8d 0 3px,#ffa0bd 3px 5px,#d03a6a 5px 7px)}#wasch i:nth-child(3){left:280px;animation-delay:-2s}#wasch.sch i{opacity:.55}@keyframes sch{to{background-position:0 92px,15px 138px,8px 66px,0 0}}@keyframes bu{from{transform:translateX(-90px)}to{transform:translateX(90px)}}#wasch.sch{background:radial-gradient(circle at 30% 30%,#fff 0 30%,#dcefff 42%,transparent 44%) 0 0/46px 46px,radial-gradient(circle at 60% 60%,#fff 0 26%,#e6f4ff 38%,transparent 40%) 15px 22px/64px 58px,radial-gradient(circle at 50% 50%,#fff 0 20%,transparent 30%) 8px 4px/29px 31px,#ffffff90;animation:sch 5s linear infinite}#wasch.foen{background:repeating-linear-gradient(88deg,#ffffff38 0 2px,transparent 2px 22px)}#wasch.foen i{display:none}
+#page svg.rk{display:block;width:100%;height:52px;overflow:visible;margin:1px 0}#stage.fv.fv #page svg.rk{width:250px;height:72px;margin:2px auto}
+#clips ol{margin:0 0 8px;padding:0 0 0 2px;list-style:none;max-height:190px;overflow:auto;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}#clips .cz{font-size:13px;margin:0 0 6px}</style></head><body>
 <div id="stage">
-<canvas id="gl"></canvas><div id="vig"></div>
+<canvas id="gl"></canvas><div id="wasch"><i></i><i></i><i></i></div><div id="vig"></div>
 <div id="car"><svg viewBox="-12 -12 414 868" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1028"/><stop offset="1" stop-color="#232a52"/></linearGradient>
@@ -95,7 +100,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <clipPath id="mc"><rect x="146" y="128" width="98" height="28" rx="10"/></clipPath><g clip-path="url(#mc)">
 <ellipse cx="171" cy="149" rx="17" ry="18" fill="#d89a72"/><path d="M153 142q0-13 18-13t18 13q-4-5-8-3-4-3-10 0-6-3-10 0-5-2-8 3z" fill="#5a341f"/>
 <path d="M203 160v-20q2-12 18-12t18 12v20z" fill="#6e2f1a"/><ellipse cx="221" cy="150" rx="14" ry="17" fill="#eab08c"/><path d="M204 143q2-14 17-14t17 14q-4-4-8-2-5-3-9 0-5-3-9 0-4-2-8 2z" fill="#7d3820"/>
-<g id="eyes"><g fill="#fff"><circle cx="164.500" cy="147" r="5"/><circle cx="177.500" cy="147" r="5"/><circle cx="215" cy="148" r="5"/><circle cx="227" cy="148" r="5"/></g><g fill="#5d8a45"><circle cx="165" cy="148" r="2.800"/><circle cx="177" cy="148" r="2.800"/></g><g fill="#3f6f9e"><circle cx="215.500" cy="148" r="2.800"/><circle cx="226.500" cy="148" r="2.800"/></g><g fill="#140c10"><circle cx="165" cy="148" r="1.400"/><circle cx="177" cy="148" r="1.400"/><circle cx="215.500" cy="148" r="1.400"/><circle cx="226.500" cy="148" r="1.400"/></g></g>
+<g id="mfs" visibility="hidden"><circle cx="196" cy="151" r="8.500" fill="#e5a987"/><path id="mfh" d="M187 149q0-9 9-9t9 9q-4-3-9-3t-9 3z" fill="#5a341f"/><circle cx="193" cy="150" r="2" fill="#fff"/><circle cx="199" cy="150" r="2" fill="#fff"/><circle cx="193" cy="150" r=".9" fill="#111"/><circle cx="199" cy="150" r=".9" fill="#111"/></g><g id="eyes"><g fill="#fff"><circle cx="164.500" cy="147" r="5"/><circle cx="177.500" cy="147" r="5"/><circle cx="215" cy="148" r="5"/><circle cx="227" cy="148" r="5"/></g><g fill="#5d8a45"><circle cx="165" cy="148" r="2.800"/><circle cx="177" cy="148" r="2.800"/></g><g fill="#3f6f9e"><circle cx="215.500" cy="148" r="2.800"/><circle cx="226.500" cy="148" r="2.800"/></g><g fill="#140c10"><circle cx="165" cy="148" r="1.400"/><circle cx="177" cy="148" r="1.400"/><circle cx="215.500" cy="148" r="1.400"/><circle cx="226.500" cy="148" r="1.400"/></g></g>
 <path d="M159.500 146.500a5 5 0 0 1 10 0zM172.500 146.500a5 5 0 0 1 10 0z" fill="#c98a63"/><path d="M159 139l10 2M183 139l-10 2" stroke="#43240f" stroke-width="2.200" stroke-linecap="round"/><path d="M210 140l9-1M232 140l-9-1" stroke="#5c2713" stroke-width="2" stroke-linecap="round"/><circle cx="171" cy="154" r="3.500" fill="#e8895a"/><circle cx="221" cy="154" r="3.300" fill="#f2976c"/></g>
 </g><g transform="translate(207 222) scale(.66) translate(-212 -158)"><g class="charm" id="charm" style="transform-origin:212px 158px"><path d="M212 158V180" stroke="#e8d9ff" stroke-width="1.3"/><path d="M216 178a12 12 0 1 0 6 20a10 10 0 0 1-6-20z" fill="#ffd778"/><path d="M220 181l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.8-3.2 1.8.7-3.6-2.7-2.5 3.7-.4z" fill="#fff3cf"/></g>
 </g><!-- Lenkrad -->
@@ -152,7 +157,7 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <div id="scr"><div id="page"></div><div id="foot"><span><svg viewBox="0 0 24 24" fill="#ff6f91"><path d="M12 21C-4 11 4 2 9 4c2 1 3 3 3 3s1-2 3-3c5-2 13 7-3 17z"/></svg><b id="fL">0</b></span><span><svg viewBox="0 0 24 24" fill="#7fe7c4"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-12 20-12 20 0z"/></svg><b id="fF">0</b></span><span><svg viewBox="0 0 24 24" fill="#ffc861"><path d="M2 8h20v5H2zM4 14h16v8H4zM12 8C4 8 5 1 9 3c2 1 3 5 3 5s1-4 3-5c4-2 5 5-3 5z"/></svg><b id="fG">0</b></span></div><div id="dot"></div></div><div class="real lay" id="Lhand"><img src="bild/hand.webp?v=9" alt=""><img class="lit" src="bild/hand_l.webp?v=9" alt=""></div>
 </div>
 <div id="sweep"></div>
-<div class="bub" id="b1"></div><div class="bub" id="b2"></div><div class="bub" id="b3"></div><div class="bub" id="b4"></div><div id="foto"><span></span></div><div id="disco"></div><div id="cut"></div><div id="flash"></div>
+<div class="bub" id="b1"></div><div class="bub" id="b2"></div><div class="bub" id="b3"></div><div class="bub" id="b4"></div><div id="foto"><span></span></div><div id="blau"></div><div class="mf" id="mf"></div><div id="disco"></div><div id="cut"></div><div id="flash"></div>
 <canvas id="fx"></canvas>
 </div>
 
@@ -165,16 +170,17 @@ button.s{background:#37347a;color:#fff}.g{display:grid;grid-template-columns:rep
 <label for="ytk">Google-Schlüssel (YouTube Data API v3)</label><input type="password" id="ytk" autocomplete="off">
 <label for="ytg">Like-Ziel im Stream</label><input type="text" inputmode="numeric" id="ytg" value="50" autocomplete="off">
 <div class="ch" style="margin-top:10px"><label><input type="checkbox" id="ytsc">Super Chats sind freigeschaltet</label></div></div>
+<label for="next">Nächstes LIVE (wird im Auto angezeigt)</label><input type="text" id="next" maxlength="26" placeholder="z. B. Freitag 20 Uhr" autocomplete="off">
 <label for="bad">Weitere gesperrte Wörter (mit Komma)</label><input type="text" id="bad" autocapitalize="off"></div>
 <div class="ch"><label><input type="checkbox" id="snd" checked>Ton</label><label><input type="checkbox" id="mus" checked>Musik</label><label><input type="checkbox" id="voc" checked>Stimmen</label><label><input type="checkbox" id="kam" checked>Kamerawechsel</label><label><input type="checkbox" id="tts" checked>Namen vorlesen</label><label><input type="checkbox" id="eco">Strom sparen</label></div>
 <button type="button" class="s" id="stil">Grafik</button><button type="submit" id="go">Mit TikTok verbinden</button><button type="button" class="s" id="demo">Testfahrt</button>
-<p id="st" role="status"></p>
+<p id="st" role="status"></p><div id="clips" hidden><label>Clip-Momente</label><p class="cz">Zeit seit dem Verbinden. Daraus kannst du Shorts schneiden.</p><ol></ol><button type="button" class="s" id="clipkop">Liste kopieren</button></div>
 <div id="tests" hidden><label>Ausprobieren</label><div class="g"></div><button type="button" class="s" id="back">Zurück zur Fahrt</button></div>
 <p style="margin:12px 0 0;font-size:14px">Während der Fahrt: lange auf den Bildschirm drücken öffnet dieses Menü.</p>
 </form></div>
 <script>addEventListener('error',e=>{if(e.message)document.getElementById('st').textContent='Start fehlgeschlagen: '+e.message})</script>
 <script src="three.min.js"></script>
-<script src="texte.js?v=20"></script>
-<script src="stimmen.js?v=20"></script>
-<script src="game.js?v=20"></script>
+<script src="texte.js?v=21"></script>
+<script src="stimmen.js?v=21"></script>
+<script src="game.js?v=21"></script>
 </body></html>
